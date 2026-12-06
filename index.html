@@ -5,70 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ev TV — Media Station X</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
+    :root {
+      color-scheme: light;
+    }
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+    body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 20% 20%, #dbeafe, transparent 50%),
-                  radial-gradient(circle at 80% 80%, #fce7f3, transparent 50%),
-                  #f8fafc;
-      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: #1d1d1f;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(186, 230, 253, 0.75), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(221, 214, 254, 0.7), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(254, 215, 170, 0.55), transparent 50%),
+        #f5f7fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
     }
     .card {
-      max-width: 520px;
       width: 100%;
-      padding: 32px;
-      border-radius: 28px;
+      max-width: 560px;
       background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    h1 { margin: 0 0 10px; font-size: 26px; letter-spacing: -0.02em; }
-    p { margin: 0 0 18px; color: #475569; line-height: 1.6; }
-    code {
-      display: block;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.06);
-      font-size: 14px;
-      margin-bottom: 18px;
-      word-break: break-all;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #4b5563;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .param-box {
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     a.btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 10px 18px;
       border-radius: 999px;
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    a.btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .btn-primary {
+      background: #111827;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f2937;
+      border: 1px solid rgba(148, 163, 184, 0.35);
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <span class="badge">GitHub Pages Aktif</span>
+    <div class="badge"><span class="dot"></span> Vercel + CORS Aktif</div>
     <h1>Ev TV — Media Station X</h1>
-    <p>Bu depo Philips 55PML9008 TV için özel Media Station X arayüzünü sunar. TV uygulamasında <strong>Settings → Start Parameter → Setup</strong> ekranına şu adresi girin:</p>
-    <code id="msx-host">emojder.github.io/tv-arayuz</code>
-    <a class="btn" href="msx/start.json">start.json dosyasını kontrol et</a>
+    <p>
+      TV uygulamasında <strong>Settings → Start Parameter → Setup</strong> ekranına
+      slash (/) kullanmadan yalnızca aşağıdaki adresi girmen yeterli:
+    </p>
+    <div class="param-box">tv-arayuz.vercel.app</div>
+    <div class="links">
+      <a class="btn btn-primary" href="/msx/start.json">msx/start.json Test Et</a>
+      <a class="btn btn-secondary" href="/menu.json">menu.json</a>
+      <a class="btn btn-secondary" href="/ana-ekran.json">ana-ekran.json</a>
+    </div>
   </main>
 </body>
 </html>
