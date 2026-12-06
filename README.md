@@ -4,8 +4,8 @@ Philips 55PML9008 (Titan OS) üzerinde Media Station X ile çalışan GitHub Pag
 
 ## Hızlı Kurulum
 
-1. `msx/start.json` ve `msx/menu.json` içindeki `KULLANICIADI` ifadelerini kendi GitHub kullanıcı adınızla değiştirin.
-2. GitHub'da `tv-arayuz` adında **Public** bir repo açın ve bu klasördeki tüm dosyaları (`index.html`, `README.md`, `msx/`) yükleyin.
-3. GitHub repo ayarlarından **Settings → Pages → Source: Deploy from a branch (`main` / `root`)** seçeneğini kaydedin.
+1. GitHub'daki `emojder/tv-arayuz` (Public) deposuna bu klasördeki tüm dosyaları (`msx/`, `index.html`, `README.md`, `.nojekyll`) yükleyin.
+2. Repo ayarlarından **Settings → Pages → Source: Deploy from a branch (`main` / `/ (root)`)** seçeneğinin açık olduğundan emin olun.
+3. Tarayıcıdan `https://emojder.github.io/tv-arayuz/msx/start.json` adresinin açıldığını doğrulayın.
 4. TV'de **Media Station X → Settings → Start Parameter → Setup** ekranına şunu yazın:
-   `KULLANICIADI.github.io/tv-arayuz`
+   `emojder.github.io/tv-arayuz`
