@@ -1,0 +1,116 @@
+{
+  "type": "pages",
+  "headline": "Sinema Vitrini",
+  "extension": "{ico:msx-amber:movie-filter} {txt:msx-white:Açık Kaynak HD & Oynatma Testi}",
+  "background": "https://tv-arayuz.vercel.app/bg-cinema.jpg",
+  "cache": false,
+  "pages": [
+    {
+      "headline": "Blender Studio Kısa Filmleri (Kartlarda gezdikçe Ambilight değişir)",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-sintel.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+          },
+          "action": "panel:https://tv-arayuz.vercel.app/panel-sintel.json"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-bunny.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "playerLabel": "Big Buck Bunny (HD)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        },
+        {
+          "type": "teaser",
+          "layout": "0,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-steel.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+          },
+          "playerLabel": "Tears of Steel (HD)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-elephant.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+          },
+          "playerLabel": "Elephants Dream (HD)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+        }
+      ]
+    },
+    {
+      "headline": "Hızlı Video, Ses & HTML5X Oynatıcı Testleri",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-blazes.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+          },
+          "playerLabel": "For Bigger Blazes (15 sn Hızlı Test)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-escapes.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "playerLabel": "For Bigger Escapes (15 sn Stereo Test)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+        },
+        {
+          "type": "default",
+          "layout": "0,3,6,3",
+          "color": "msx-glass",
+          "icon": "verified",
+          "iconSize": "large",
+          "badge": "RESMİ TEST",
+          "badgeColor": "msx-green",
+          "title": "{txt:msx-white:MSX Resmi Test Videosu}",
+          "titleFooter": "Sıfır sertifika riskli, %100 uyumlu test akışı",
+          "playerLabel": "MSX Resmi Video Testi",
+          "action": "video:https://msx.benzac.de/media/video1.mp4"
+        },
+        {
+          "type": "default",
+          "layout": "6,3,6,3",
+          "color": "msx-glass",
+          "icon": "high-quality",
+          "iconSize": "large",
+          "badge": "HTML5X",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:HTML5X Eklentisiyle Oynat}",
+          "titleFooter": "Alternatif video motoru testi (Big Buck Bunny)",
+          "playerLabel": "HTML5X — Big Buck Bunny",
+          "action": "video:plugin:https://msx.benzac.de/plugins/html5x.html?url=https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        }
+      ]
+    }
+  ]
+}

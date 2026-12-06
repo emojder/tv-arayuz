@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev TV Ultra — Neon Yılan</title>
+  <script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0d2b36, #060d18 65%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .hud {
+      width: min(86vw, 920px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #34d399; }
+    .hud-stats { display: flex; gap: 22px; font-size: 18px; font-weight: 600; }
+    .badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 14px;
+    }
+    .board-wrap {
+      padding: 14px;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    canvas {
+      display: block;
+      border-radius: 18px;
+      background: #07111e;
+    }
+    .hint { font-size: 15px; opacity: 0.62; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-title">NEON YILAN</div>
+    <div class="hud-stats">
+      <span id="modeBadge" class="badge">AI OTO-PİLOT</span>
+      <span>Skor: <strong id="score">0</strong></span>
+      <span>Rekor: <strong id="best">0</strong></span>
+    </div>
+  </div>
+  <div class="board-wrap">
+    <canvas id="game" width="840" height="504"></canvas>
+  </div>
+  <div class="hint">Yön Tuşları: Manuel Kontrol  •  OK / Boşluk: AI Modunu Aç/Kapat  •  Geri: Menüye Dön</div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("game");
+      var ctx = canvas.getContext("2d");
+      var CELL = 28;
+      var COLS = Math.floor(canvas.width / CELL);
+      var ROWS = Math.floor(canvas.height / CELL);
+
+      var snake = [];
+      var dir = { x: 1, y: 0 };
+      var nextDir = { x: 1, y: 0 };
+      var food = { x: 15, y: 9 };
+      var score = 0;
+      var best = 0;
+      var autoPilot = true;
+      var pulse = 0;
+
+      try { best = parseInt(localStorage.getItem("evtv_snake_best") || "0", 10) || 0; } catch (e) {}
+      document.getElementById("best").textContent = best;
+
+      function updateBadge() {
+        var b = document.getElementById("modeBadge");
+        b.textContent = autoPilot ? "AI OTO-PİLOT" : "MANUEL KUMANDA";
+        b.style.color = autoPilot ? "#6ee7b7" : "#7dd3fc";
+      }
+
+      function spawnFood() {
+        for (var tries = 0; tries < 200; tries++) {
+          var fx = Math.floor(Math.random() * COLS);
+          var fy = Math.floor(Math.random() * ROWS);
+          var hit = snake.some(function (s) { return s.x === fx && s.y === fy; });
+          if (!hit) { food = { x: fx, y: fy }; return; }
+        }
+      }
+
+      function reset() {
+        snake = [
+          { x: 10, y: 9 },
+          { x: 9, y: 9 },
+          { x: 8, y: 9 },
+          { x: 7, y: 9 }
+        ];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        score = 0;
+        document.getElementById("score").textContent = "0";
+        spawnFood();
+      }
+
+      function isSafe(nx, ny) {
+        if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return false;
+        for (var i = 0; i < snake.length - 1; i++) {
+          if (snake[i].x === nx && snake[i].y === ny) return false;
+        }
+        return true;
+      }
+
+      function chooseAiDir() {
+        var head = snake[0];
+        var dirs = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+        var bestD = null;
+        var bestDist = 1e9;
+        for (var i = 0; i < dirs.length; i++) {
+          var d = dirs[i];
+          if (d.x === -dir.x && d.y === -dir.y) continue;
+          var nx = head.x + d.x;
+          var ny = head.y + d.y;
+          if (!isSafe(nx, ny)) continue;
+          var dist = Math.abs(nx - food.x) + Math.abs(ny - food.y);
+          if (dist < bestDist) { bestDist = dist; bestD = d; }
+        }
+        if (bestD) nextDir = bestD;
+      }
+
+      function step() {
+        if (autoPilot) chooseAiDir();
+        dir = nextDir;
+        var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (!isSafe(head.x, head.y)) {
+          reset();
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          document.getElementById("score").textContent = score;
+          if (score > best) {
+            best = score;
+            document.getElementById("best").textContent = best;
+            try { localStorage.setItem("evtv_snake_best", "" + best); } catch (e) {}
+          }
+          spawnFood();
+        } else {
+          snake.pop();
+        }
+      }
+
+      function draw() {
+        pulse += 0.12;
+        ctx.fillStyle = "#07111e";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Subtle grid
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+        ctx.lineWidth = 1;
+        for (var x = 0; x <= COLS; x++) {
+          ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, canvas.height); ctx.stroke();
+        }
+        for (var y = 0; y <= ROWS; y++) {
+          ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(canvas.width, y * CELL); ctx.stroke();
+        }
+
+        // Glowing food orb
+        var fx = food.x * CELL + CELL / 2;
+        var fy = food.y * CELL + CELL / 2;
+        var glow = 10 + Math.sin(pulse) * 4;
+        ctx.save();
+        ctx.shadowColor = "#fb7185";
+        ctx.shadowBlur = glow * 2;
+        ctx.fillStyle = "#f43f5e";
+        ctx.beginPath();
+        ctx.arc(fx, fy, CELL * 0.36, 0, 6.28);
+        ctx.fill();
+        ctx.restore();
+
+        // Neon snake
+        for (var i = snake.length - 1; i >= 0; i--) {
+          var s = snake[i];
+          var ratio = 1 - (i / Math.max(1, snake.length));
+          ctx.save();
+          ctx.shadowColor = "#34d399";
+          ctx.shadowBlur = i === 0 ? 18 : 8;
+          ctx.fillStyle = i === 0 ? "#6ee7b7" : "rgba(16, 185, 129, " + (0.35 + ratio * 0.65).toFixed(2) + ")";
+          var pad = i === 0 ? 2 : 3;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 7);
+          } else {
+            ctx.rect(s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2);
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowUp" && dir.y !== 1) { autoPilot = false; nextDir = { x: 0, y: -1 }; updateBadge(); }
+        else if (e.key === "ArrowDown" && dir.y !== -1) { autoPilot = false; nextDir = { x: 0, y: 1 }; updateBadge(); }
+        else if (e.key === "ArrowLeft" && dir.x !== 1) { autoPilot = false; nextDir = { x: -1, y: 0 }; updateBadge(); }
+        else if (e.key === "ArrowRight" && dir.x !== -1) { autoPilot = false; nextDir = { x: 1, y: 0 }; updateBadge(); }
+        else if (e.key === "Enter" || e.key === " ") { autoPilot = !autoPilot; updateBadge(); }
+      });
+
+      reset();
+      updateBadge();
+      setInterval(step, 105);
+      (function anim() { draw(); requestAnimationFrame(anim); })();
+
+      var started = false;
+      function SnakePlayer() {
+        var playing = true;
+        this.init = function () {};
+        this.ready = function () { playing = true; started = true; TVXVideoPlugin.startPlayback(); };
+        this.dispose = function () { playing = false; };
+        this.play = function () { if (started) { autoPilot = !autoPilot; updateBadge(); } playing = true; };
+        this.pause = function () { if (started) { autoPilot = !autoPilot; updateBadge(); } playing = true; };
+        this.stop = function () { playing = false; };
+        this.getDuration = function () { return 0; };
+        this.getPosition = function () { return 0; };
+        this.setPosition = function () {};
+        this.setVolume = function () {};
+        this.getVolume = function () { return 100; };
+        this.setMuted = function () {};
+        this.isMuted = function () { return false; };
+        this.getSpeed = function () { return 1; };
+        this.setSpeed = function () {};
+        this.getUpdateData = function () { return { position: 0, duration: 0, speed: playing ? 1 : 0 }; };
+      }
+
+      try {
+        if (window.TVXPluginTools && window.TVXVideoPlugin) {
+          TVXPluginTools.onReady(function () {
+            TVXVideoPlugin.setupHandler(new SnakePlayer());
+            TVXVideoPlugin.init();
+          });
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>

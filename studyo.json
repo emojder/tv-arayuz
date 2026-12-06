@@ -1,0 +1,61 @@
+{
+  "type": "pages",
+  "headline": "Etkileşimli Web Stüdyosu",
+  "extension": "{ico:msx-blue:code} {txt:msx-white:HTML5 + Canvas + Canlı API Deneyimleri}",
+  "background": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+  "cache": false,
+  "pages": [
+    {
+      "headline": "Media Station X içinde çalışan tam ekran özel uygulamalar",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-standby.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+          },
+          "playerLabel": "StandBy Cam Saat (OK = Gündüz/Gece Modu)",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/standby.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-art.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "playerLabel": "Generatif Işık Sanatı (OK = Mod Değiştir)",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/art.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "0,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-snake.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-minimal.jpg"
+          },
+          "playerLabel": "Neon Yılan — TV Arcade",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/snake.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-live.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "action": "content:request:interaction:dashboard@https://tv-arayuz.vercel.app/live.html"
+        }
+      ]
+    }
+  ]
+}

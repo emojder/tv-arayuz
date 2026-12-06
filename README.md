@@ -1,18 +1,19 @@
-# Ev TV — Media Station X Arayüzü (Vercel)
+# Ev TV Ultra 2.0 — Philips Ambilight & Media Station X OS
 
-Philips TV (Titan OS) üzerindeki Media Station X uygulaması için klasörsüz (düz) yapıda, CORS destekli Vercel portalı.
+Klasörsüz (düz) yapıda, Vercel Edge + CORS destekli, özel tasarım görseller ve etkileşimli HTML5 uygulamalarıyla güçlendirilmiş akıllı TV arayüzü.
 
-## Dosya Yapısı (Tamamı Ana Dizinde)
+## İçerdiği Modüller
 
-- `vercel.json`: CORS izin başlıklarını (`Access-Control-Allow-Origin: *`) ekler ve `/msx/*` isteklerini otomatik olarak ana dizine yönlendirir. Bu sayede GitHub'da alt klasör oluşturmaya gerek kalmaz.
-- `start.json`: Media Station X başlangıç dosyası (`menu.json` adresini gösterir).
-- `menu.json`: Sol menü yapısı (`ana-ekran.json`, Yenile ve Ayarlar).
-- `ana-ekran.json`: TV ana ekran kartları ve video oynatma şablonları.
-- `index.html`: Tarayıcıdan bağlantı ve JSON kontrolü yapmak için durum sayfası.
+1. **Keşfet (`ana-ekran.json`)**: 2 sayfalık Bento Grid ana kontrol ekranı; kartlarda gezdikçe canlı Ambilight arka plan geçişleri.
+2. **Sinema Vitrini (`sinema.json` & `panel-sintel.json`)**: Blender Studio HD kısa filmleri, Apple TV+ tarzı detay paneli, hızlı ses/görüntü testleri ve HTML5X alternatif oynatıcı testi.
+3. **Ambilight Modları (`ambilight.json`)**: 8 özel 16:9 duvar kağıdı — kumandayla gezerken anlık Ambilight önizlemesi, OK ile tam ekran ortam ışığı.
+4. **Canlı Pano (`live.html`)**: Gerçek zamanlı Kartepe/Kocaeli hava durumu (anlık + 3 günlük tahmin) ve canlı USD/EUR/GBP kurları.
+5. **Radyo & Lo-Fi (`radyo.json`)**: Arka planda kesintisiz çalan 6 reklamsız SomaFM istasyonu.
+6. **Sanat Galerisi (`galeri.json`)**: Tam ekran dijital tablo modu.
+7. **Etkileşimli Stüdyo (`studyo.json`, `standby.html`, `art.html`, `snake.html`)**: VisionOS StandBy Cam Saat, 60 FPS Generatif Ambilight Işık Sanatı ve Neon Yılan oyunu.
 
-## TV Kurulumu
+## Kurulum
 
-1. Media Station X uygulamasını aç.
-2. **Settings → Start Parameter → Setup** yolunu izle.
-3. Ekrana yalnızca `tv-arayuz.vercel.app` yaz ve onayla.
-4. Çıkan onay penceresinde **Yes** seçeneğine bas.
+1. ZIP dosyasını aç, klasörün **içine gir** ve tüm dosyaları seç (`Cmd + A`).
+2. GitHub'da `tv-arayuz` deposunda **Add file → Upload files** sayfasına sürükle-bırak yapıp **Commit changes** ile kaydet.
+3. 20–30 saniye sonra TV'de sol menüden **Arayüzü Yenile** seçeneğine bas.

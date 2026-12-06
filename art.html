@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev TV Ultra — Generatif Ambilight Işık Sanatı</title>
+  <script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #050816;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .toast {
+      position: fixed;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .toast.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-14px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="toast" class="toast">Mod 1/5 • Kuzey Işıkları (Aurora)</div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("c");
+      var ctx = canvas.getContext("2d");
+      var W = 1280, H = 720;
+
+      function resize() {
+        W = canvas.width = window.innerWidth || 1280;
+        H = canvas.height = window.innerHeight || 720;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      var MODES = [
+        { name: "Kuzey Işıkları (Aurora)", bg: "#040b1a" },
+        { name: "Kozmik Akış (Nebula)", bg: "#070418" },
+        { name: "Şömine Ruhu (Ambilight Ember)", bg: "#140603" },
+        { name: "Prizma Dalgaları (VisionOS Silk)", bg: "#0a1026" },
+        { name: "Kozmik Nabız (Radiant Rings)", bg: "#050712" }
+      ];
+      var mode = 0;
+      var t = 0;
+      var toastTimer = null;
+
+      function showToast() {
+        var el = document.getElementById("toast");
+        el.textContent = "Mod " + (mode + 1) + "/" + MODES.length + "  •  " + MODES[mode].name + "  (OK: Değiştir)";
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add("hidden"); }, 3800);
+      }
+
+      function nextMode() {
+        mode = (mode + 1) % MODES.length;
+        ctx.fillStyle = MODES[mode].bg;
+        ctx.fillRect(0, 0, W, H);
+        showToast();
+      }
+
+      // Particles & Stars
+      var stars = [];
+      for (var i = 0; i < 120; i++) {
+        stars.push({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 1.8, p: Math.random() * 6.28 });
+      }
+      var particles = [];
+      for (var j = 0; j < 130; j++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: 0, vy: 0,
+          hue: Math.random() * 360,
+          size: 2 + Math.random() * 4.5
+        });
+      }
+      var embers = [];
+      for (var k = 0; k < 90; k++) {
+        embers.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vy: 1.2 + Math.random() * 3.0,
+          sway: Math.random() * 6.28,
+          r: 2 + Math.random() * 6,
+          hue: 12 + Math.random() * 34
+        });
+      }
+
+      function drawAurora() {
+        ctx.fillStyle = "rgba(4, 11, 26, 0.22)";
+        ctx.fillRect(0, 0, W, H);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var a = 0.25 + 0.65 * Math.abs(Math.sin(t * 0.9 + s.p));
+          ctx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H * 0.8, s.r, 0, 6.28);
+          ctx.fill();
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        var bands = [
+          { y: 0.34, amp: 0.14, freq: 2.2, col: "rgba(16, 235, 165, 0.18)", w: 110, spd: 0.7 },
+          { y: 0.48, amp: 0.12, freq: 1.7, col: "rgba(56, 189, 248, 0.18)", w: 130, spd: -0.55 },
+          { y: 0.62, amp: 0.10, freq: 2.8, col: "rgba(168, 85, 247, 0.16)", w: 100, spd: 0.9 }
+        ];
+        for (var b = 0; b < bands.length; b++) {
+          var bd = bands[b];
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += 24) {
+            var xn = x / W;
+            var y = bd.y * H + Math.sin(xn * Math.PI * bd.freq + t * bd.spd) * bd.amp * H + Math.cos(xn * Math.PI * 1.3 - t * 0.4) * 35;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = bd.col;
+          ctx.lineWidth = bd.w;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawNebula() {
+        ctx.fillStyle = "rgba(7, 4, 24, 0.08)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          var angle = Math.sin(p.x * 0.004 + t * 0.4) * Math.cos(p.y * 0.004 - t * 0.3) * Math.PI * 2.5;
+          p.x += Math.cos(angle) * 2.8;
+          p.y += Math.sin(angle) * 2.8;
+          if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+          if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+          var hue = (p.hue + t * 18) % 360;
+          ctx.fillStyle = "hsla(" + hue + ", 92%, 62%, 0.45)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, 6.28);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawEmber() {
+        var grd = ctx.createLinearGradient(0, 0, 0, H);
+        grd.addColorStop(0, "rgba(22, 6, 4, 0.35)");
+        grd.addColorStop(0.55, "rgba(110, 26, 8, 0.25)");
+        grd.addColorStop(1, "rgba(245, 118, 22, 0.35)");
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        // Warm hearth glow at bottom
+        var rad = ctx.createRadialGradient(W * 0.5, H * 1.05, 20, W * 0.5, H * 0.9, W * 0.65);
+        rad.addColorStop(0, "rgba(255, 180, 60, 0.32)");
+        rad.addColorStop(0.5, "rgba(234, 88, 12, 0.14)");
+        rad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, W, H);
+
+        for (var i = 0; i < embers.length; i++) {
+          var e = embers[i];
+          e.y -= e.vy;
+          e.x += Math.sin(t * 2.2 + e.sway) * 1.2;
+          if (e.y < -20) { e.y = H + 20; e.x = Math.random() * W; }
+          var alpha = Math.max(0.08, Math.min(0.85, (e.y / H) * 0.9));
+          ctx.fillStyle = "hsla(" + e.hue + ", 100%, 62%, " + alpha.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, 6.28);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSilk() {
+        ctx.fillStyle = "rgba(10, 16, 38, 0.16)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (var k = 0; k < 8; k++) {
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += 20) {
+            var xn = x / W;
+            var y = H * 0.5 + Math.sin(xn * 6.5 + t * (0.9 + k * 0.12) + k * 0.7) * (H * 0.28) * Math.cos(t * 0.35 + k * 0.4);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          var hue = (195 + k * 24 + t * 22) % 360;
+          ctx.strokeStyle = "hsla(" + hue + ", 95%, 65%, 0.32)";
+          ctx.lineWidth = 18;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawRings() {
+        ctx.fillStyle = "rgba(5, 7, 18, 0.18)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        var cx = W * 0.5, cy = H * 0.5;
+        var maxR = Math.hypot(cx, cy);
+        for (var i = 0; i < 10; i++) {
+          var prog = ((t * 0.22 + i * 0.1) % 1);
+          var r = prog * maxR * 1.05;
+          var hue = (180 + i * 32 + t * 25) % 360;
+          var alpha = (1 - prog) * 0.55;
+          ctx.strokeStyle = "hsla(" + hue + ", 95%, 62%, " + alpha.toFixed(2) + ")";
+          ctx.lineWidth = 12 + (1 - prog) * 24;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, 6.28);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function loop() {
+        t += 0.018;
+        if (mode === 0) drawAurora();
+        else if (mode === 1) drawNebula();
+        else if (mode === 2) drawEmber();
+        else if (mode === 3) drawSilk();
+        else drawRings();
+        requestAnimationFrame(loop);
+      }
+
+      showToast();
+      loop();
+      setInterval(nextMode, 25000);
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") nextMode();
+        if (e.key === "ArrowLeft") {
+          mode = (mode + MODES.length - 1) % MODES.length;
+          showToast();
+        }
+      });
+      document.body.addEventListener("click", nextMode);
+
+      var started = false;
+      function ArtPlayer() {
+        var playing = true;
+        this.init = function () {};
+        this.ready = function () {
+          playing = true;
+          started = true;
+          TVXVideoPlugin.startPlayback();
+        };
+        this.dispose = function () { playing = false; };
+        this.play = function () { if (started) nextMode(); playing = true; };
+        this.pause = function () { if (started) nextMode(); playing = true; };
+        this.stop = function () { playing = false; };
+        this.getDuration = function () { return 0; };
+        this.getPosition = function () { return 0; };
+        this.setPosition = function () {};
+        this.setVolume = function () {};
+        this.getVolume = function () { return 100; };
+        this.setMuted = function () {};
+        this.isMuted = function () { return false; };
+        this.getSpeed = function () { return 1; };
+        this.setSpeed = function () {};
+        this.getUpdateData = function () { return { position: 0, duration: 0, speed: playing ? 1 : 0 }; };
+      }
+
+      try {
+        if (window.TVXPluginTools && window.TVXVideoPlugin) {
+          TVXPluginTools.onReady(function () {
+            TVXVideoPlugin.setupHandler(new ArtPlayer());
+            TVXVideoPlugin.init();
+          });
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>

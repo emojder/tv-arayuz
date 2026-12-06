@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev TV Ultra — StandBy Cam Saat</title>
+  <script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      transition: background 0.9s ease, color 0.9s ease;
+    }
+
+    body.mode-light {
+      background: #eef4ff;
+      color: #0f172a;
+    }
+    body.mode-night {
+      background: #070b18;
+      color: #f8fafc;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.78;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 58vw; height: 58vw;
+      top: -18vw; left: -12vw;
+      background: radial-gradient(circle, #38bdf8, #818cf8 65%, transparent);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 54vw; height: 54vw;
+      bottom: -20vw; right: -10vw;
+      background: radial-gradient(circle, #f472b6, #fb923c 65%, transparent);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 44vw; height: 44vw;
+      top: 24vh; right: 20vw;
+      background: radial-gradient(circle, #34d399, #22d3ee 65%, transparent);
+      animation: drift3 26s ease-in-out infinite alternate;
+    }
+    body.mode-night .orb { opacity: 0.52; }
+
+    @keyframes drift1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8vw, 7vh) scale(1.14); }
+    }
+    @keyframes drift2 {
+      0%   { transform: translate(0, 0) scale(1.06); }
+      100% { transform: translate(-9vw, -8vh) scale(0.95); }
+    }
+    @keyframes drift3 {
+      0%   { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(-7vw, 9vh) scale(1.12); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4vh 5vw;
+      gap: 3vh;
+    }
+
+    .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: clamp(16px, 1.5vw, 24px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      transition: all 0.6s ease;
+    }
+    body.mode-light .pill-top {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+    body.mode-night .pill-top {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .live-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 14px #10b981;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .clock-card {
+      width: min(86vw, 1180px);
+      padding: clamp(32px, 5vh, 68px) clamp(36px, 5vw, 84px);
+      border-radius: 44px;
+      backdrop-filter: blur(34px);
+      -webkit-backdrop-filter: blur(34px);
+      text-align: center;
+      transition: all 0.6s ease;
+    }
+    body.mode-light .clock-card {
+      background: rgba(255, 255, 255, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 32px 80px rgba(15, 23, 42, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+    body.mode-night .clock-card {
+      background: rgba(15, 23, 42, 0.52);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1.2vw;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .hm {
+      font-size: clamp(92px, 18vw, 240px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .sec {
+      font-size: clamp(34px, 5vw, 72px);
+      font-weight: 700;
+      opacity: 0.55;
+      min-width: 1.6ch;
+      text-align: left;
+    }
+
+    .sec-track {
+      width: 68%;
+      height: 6px;
+      margin: 3vh auto 3.2vh;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .sec-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+      transition: width 0.3s linear;
+    }
+
+    .date-line {
+      font-size: clamp(22px, 2.7vw, 40px);
+      font-weight: 600;
+      opacity: 0.86;
+      letter-spacing: -0.01em;
+    }
+
+    .widgets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 1vh;
+    }
+    .widget {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: clamp(16px, 1.6vw, 24px);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    body.mode-light .widget {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+    }
+    body.mode-night .widget {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 22px;
+      font-size: 15px;
+      opacity: 0.55;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body class="mode-night">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="stage">
+    <div class="pill-top">
+      <span class="live-dot"></span>
+      <span id="greeting">Ev TV Ultra • StandBy</span>
+    </div>
+
+    <div class="clock-card">
+      <div class="time-row">
+        <span class="hm" id="hm">00:00</span>
+        <span class="sec" id="sec">00</span>
+      </div>
+      <div class="sec-track"><div class="sec-bar" id="secBar"></div></div>
+      <div class="date-line" id="dateLine">Yükleniyor...</div>
+    </div>
+
+    <div class="widgets">
+      <div class="widget" id="weatherWidget">Kartepe: Yükleniyor...</div>
+      <div class="widget" id="modeWidget">Gece Cam Modu</div>
+    </div>
+
+    <div class="hint">OK / Boşluk: Gündüz-Gece Cam Modu  •  Geri: Menüye Dön</div>
+  </div>
+
+  <script>
+    (function () {
+      var isNight = (new Date().getHours() >= 19 || new Date().getHours() < 7);
+      var months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+      var days = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+
+      function applyTheme() {
+        document.body.className = isNight ? "mode-night" : "mode-light";
+        document.getElementById("modeWidget").textContent = isNight ? "Gece Cam Modu" : "VisionOS Gündüz Modu";
+      }
+      function toggleTheme() {
+        isNight = !isNight;
+        applyTheme();
+      }
+      applyTheme();
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+      function tick() {
+        var d = new Date();
+        var h = d.getHours();
+        document.getElementById("hm").textContent = pad(h) + ":" + pad(d.getMinutes());
+        document.getElementById("sec").textContent = pad(d.getSeconds());
+        document.getElementById("secBar").style.width = ((d.getSeconds() / 59) * 100).toFixed(1) + "%";
+        document.getElementById("dateLine").textContent = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "  •  " + days[d.getDay()];
+        var greet = h < 6 ? "İyi Geceler" : h < 12 ? "Günaydın" : h < 18 ? "İyi Günler" : "İyi Akşamlar";
+        document.getElementById("greeting").textContent = greet + "  •  Ev TV StandBy";
+      }
+      tick();
+      setInterval(tick, 500);
+
+      function weatherText(c) {
+        if (c === 0) return "Açık";
+        if (c <= 3) return "Parçalı Bulutlu";
+        if (c === 45 || c === 48) return "Sisli";
+        if (c >= 51 && c <= 67) return "Yağmurlu";
+        if (c >= 71 && c <= 77) return "Karlı";
+        if (c >= 80 && c <= 82) return "Sağanak";
+        if (c >= 95) return "Fırtınalı";
+        return "Bulutlu";
+      }
+
+      function loadWeather() {
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=40.7533&longitude=30.0228&current=temperature_2m,apparent_temperature,weather_code&timezone=Europe%2FIstanbul")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.current) {
+              var t = Math.round(data.current.temperature_2m);
+              var f = Math.round(data.current.apparent_temperature);
+              document.getElementById("weatherWidget").textContent =
+                "Kartepe " + t + "°C  •  " + weatherText(data.current.weather_code) + " (Hissedilen " + f + "°C)";
+            }
+          })
+          .catch(function () {
+            document.getElementById("weatherWidget").textContent = "Kartepe • Çevrimdışı";
+          });
+      }
+      loadWeather();
+      setInterval(loadWeather, 15 * 60 * 1000);
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          toggleTheme();
+        }
+      });
+      document.body.addEventListener("click", toggleTheme);
+
+      // MSX Video Plugin Handshake (hides loading spinner immediately)
+      var started = false;
+      function StandByPlayer() {
+        var playing = true;
+        this.init = function () {};
+        this.ready = function () {
+          playing = true;
+          started = true;
+          TVXVideoPlugin.startPlayback();
+        };
+        this.dispose = function () { playing = false; };
+        this.play = function () { if (started) toggleTheme(); playing = true; };
+        this.pause = function () { if (started) toggleTheme(); playing = true; };
+        this.stop = function () { playing = false; };
+        this.getDuration = function () { return 0; };
+        this.getPosition = function () { return 0; };
+        this.setPosition = function () {};
+        this.setVolume = function () {};
+        this.getVolume = function () { return 100; };
+        this.setMuted = function () {};
+        this.isMuted = function () { return false; };
+        this.getSpeed = function () { return 1; };
+        this.setSpeed = function () {};
+        this.getUpdateData = function () { return { position: 0, duration: 0, speed: playing ? 1 : 0 }; };
+      }
+
+      try {
+        if (window.TVXPluginTools && window.TVXVideoPlugin) {
+          TVXPluginTools.onReady(function () {
+            TVXVideoPlugin.setupHandler(new StandByPlayer());
+            TVXVideoPlugin.init();
+          });
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>

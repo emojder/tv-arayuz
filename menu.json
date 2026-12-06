@@ -1,14 +1,56 @@
 {
-  "headline": "Ev TV",
-  "version": "1.0.0",
+  "flag": "ev-tv-ultra-v2",
+  "version": "2.0.0",
+  "headline": "Ev TV Ultra",
+  "extension": "{ico:msx-white:auto-awesome} {txt:msx-white:Ambilight OS 2.0}",
+  "logo": "https://tv-arayuz.vercel.app/logo-evtv.png",
+  "logoSize": "medium",
+  "background": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+  "reuse": false,
+  "cache": false,
   "menu": [
     {
       "icon": "home",
-      "label": "Ana Ekran",
+      "label": "Keşfet",
       "data": "https://tv-arayuz.vercel.app/ana-ekran.json"
     },
     {
+      "icon": "movie",
+      "label": "Sinema Vitrini",
+      "data": "https://tv-arayuz.vercel.app/sinema.json"
+    },
+    {
+      "icon": "flare",
+      "label": "Ambilight Modları",
+      "data": "https://tv-arayuz.vercel.app/ambilight.json"
+    },
+    {
+      "icon": "wb-sunny",
+      "label": "Canlı Pano",
+      "data": "request:interaction:dashboard@https://tv-arayuz.vercel.app/live.html"
+    },
+    {
+      "icon": "radio",
+      "label": "Radyo & Lo-Fi",
+      "data": "https://tv-arayuz.vercel.app/radyo.json"
+    },
+    {
+      "icon": "collections",
+      "label": "Sanat Galerisi",
+      "data": "https://tv-arayuz.vercel.app/galeri.json"
+    },
+    {
+      "icon": "apps",
+      "label": "Etkileşimli Stüdyo",
+      "data": "https://tv-arayuz.vercel.app/studyo.json"
+    },
+    {
       "type": "separator"
+    },
+    {
+      "icon": "tune",
+      "label": "Kontrol Merkezi",
+      "action": "panel:https://tv-arayuz.vercel.app/panel-sistem.json"
     },
     {
       "icon": "refresh",

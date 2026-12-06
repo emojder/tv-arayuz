@@ -1,0 +1,49 @@
+{
+  "type": "pages",
+  "headline": "Sintel — Blender Studio",
+  "background": "https://tv-arayuz.vercel.app/bg-amber.jpg",
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,8,3",
+          "image": "https://tv-arayuz.vercel.app/card-sintel.jpg",
+          "imageFiller": "cover"
+        },
+        {
+          "type": "space",
+          "layout": "0,3,8,1",
+          "title": "{txt:msx-amber:2010  •  15 Dk  •  Fantastik / Macera  •  HD Stereo}",
+          "text": "Genç bir savaşçı olan Sintel, evlat edindiği yavru ejderha Scales'i bulmak için tehlikeli bir yolculuğa çıkar. Açık kaynak sinema tarihinin başyapıtlarından biri."
+        },
+        {
+          "type": "button",
+          "layout": "0,4,4,1",
+          "color": "msx-amber",
+          "icon": "play-arrow",
+          "label": "Şimdi İzle (Standart)",
+          "playerLabel": "Sintel (HD)",
+          "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+        },
+        {
+          "type": "button",
+          "layout": "4,4,4,1",
+          "color": "msx-glass",
+          "icon": "high-quality",
+          "label": "HTML5X ile İzle",
+          "playerLabel": "Sintel (HTML5X)",
+          "action": "video:plugin:https://msx.benzac.de/plugins/html5x.html?url=https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+        },
+        {
+          "type": "button",
+          "layout": "0,5,8,1",
+          "color": "msx-glass",
+          "icon": "arrow-back",
+          "label": "Sinema Vitrinine Dön",
+          "action": "back"
+        }
+      ]
+    }
+  ]
+}

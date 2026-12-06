@@ -1,5 +1,5 @@
 {
-  "name": "Ev TV",
-  "version": "1.0.0",
+  "name": "Ev TV Ultra",
+  "version": "2.0.0",
   "parameter": "menu:https://tv-arayuz.vercel.app/menu.json"
 }

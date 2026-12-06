@@ -1,48 +1,152 @@
 {
-  "type": "list",
-  "headline": "Ev TV — Ana Ekran",
-  "template": {
-    "type": "default",
-    "layout": "0,0,4,3",
-    "iconSize": "large",
-    "color": "msx-glass"
-  },
-  "items": [
+  "type": "pages",
+  "headline": "Ev TV Ultra",
+  "extension": "{ico:msx-white:wifi} {txt:msx-white:tv-arayuz.vercel.app}",
+  "background": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+  "cache": false,
+  "pages": [
     {
-      "title": "Vercel Bağlantısı Aktif",
-      "titleFooter": "tv-arayuz.vercel.app",
-      "icon": "check-circle",
-      "action": "info:Ev TV arayüzü Vercel üzerinden CORS destekli olarak sorunsuz çalışıyor."
+      "headline": "Öne Çıkanlar",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-hero.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+          },
+          "action": "panel:https://tv-arayuz.vercel.app/panel-sistem.json"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-art.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "playerLabel": "Generatif Ambilight Işık Sanatı",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/art.html"
+        },
+        {
+          "type": "default",
+          "layout": "0,3,3,3",
+          "color": "msx-glass",
+          "icon": "wb-sunny",
+          "iconSize": "large",
+          "badge": "CANLI",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:Canlı Pano}",
+          "titleFooter": "Kartepe Hava & Döviz",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "action": "content:request:interaction:dashboard@https://tv-arayuz.vercel.app/live.html"
+        },
+        {
+          "type": "default",
+          "layout": "3,3,3,3",
+          "color": "msx-glass",
+          "icon": "movie",
+          "iconSize": "large",
+          "badge": "HD",
+          "badgeColor": "msx-amber",
+          "title": "{txt:msx-white:Sinema Vitrini}",
+          "titleFooter": "Blender & Hızlı Test",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cinema.jpg"
+          },
+          "action": "content:https://tv-arayuz.vercel.app/sinema.json"
+        },
+        {
+          "type": "default",
+          "layout": "6,3,3,3",
+          "color": "msx-glass",
+          "icon": "flare",
+          "iconSize": "large",
+          "badge": "8 TEMA",
+          "badgeColor": "msx-purple",
+          "title": "{txt:msx-white:Ambilight}",
+          "titleFooter": "Canlı Atmosfer Seç",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+          },
+          "action": "content:https://tv-arayuz.vercel.app/ambilight.json"
+        },
+        {
+          "type": "default",
+          "layout": "9,3,3,3",
+          "color": "msx-glass",
+          "icon": "radio",
+          "iconSize": "large",
+          "badge": "LO-FI",
+          "badgeColor": "msx-green",
+          "title": "{txt:msx-white:Radyo & Müzik}",
+          "titleFooter": "Arka Plan İstasyonları",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+          },
+          "action": "content:https://tv-arayuz.vercel.app/radyo.json"
+        }
+      ]
     },
     {
-      "title": "HD Video Testi",
-      "titleFooter": "Big Buck Bunny (MP4)",
-      "icon": "play-circle-outline",
-      "action": "video:[http://msx.benzac.de/media/video1.mp4](http://msx.benzac.de/media/video1.mp4)"
-    },
-    {
-      "title": "Kısa Video Testi",
-      "titleFooter": "Hızlı Oynatma Testi",
-      "icon": "movie",
-      "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-    },
-    {
-      "title": "Canlı TV / IPTV Alanı",
-      "titleFooter": "m3u8 akışı eklenebilir",
-      "icon": "live-tv",
-      "action": "info:ana-ekran.json içine video:https://yayin-adresi.m3u8 formatında kanal ekleyebilirsin."
-    },
-    {
-      "title": "Medya & Film Listesi",
-      "titleFooter": "Genişletilebilir şablon",
-      "icon": "video-library",
-      "action": "info:Yeni kartlar eklemek için GitHub üzerinden ana-ekran.json dosyasını düzenlemen yeterli."
-    },
-    {
-      "title": "Arayüzü Yenile",
-      "titleFooter": "Değişiklikleri anında çek",
-      "icon": "refresh",
-      "action": "reload"
+      "headline": "Tam Ekran Web Uygulamaları & Deneyimler",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-standby.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+          },
+          "playerLabel": "VisionOS StandBy Cam Saat",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/standby.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-live.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "action": "content:request:interaction:dashboard@https://tv-arayuz.vercel.app/live.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "0,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-snake.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "playerLabel": "Neon Yılan — TV Arcade",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/snake.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,3,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-radio.jpg",
+          "imageFiller": "cover",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+          },
+          "action": "content:https://tv-arayuz.vercel.app/radyo.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,171 @@
+{
+  "type": "pages",
+  "headline": "Ambilight Atmosfer Stüdyosu",
+  "extension": "{ico:msx-amber:flare} {txt:msx-white:Gezin = Canlı Önizle  •  OK = Tam Ekran Işık}",
+  "background": "https://tv-arayuz.vercel.app/bg-aurora.jpg",
+  "cache": false,
+  "pages": [
+    {
+      "headline": "8 Özel Ambilight Duvar Kağıdı (OK tuşuyla tam ekran ortam ışığı yap)",
+      "items": [
+        {
+          "type": "separate",
+          "layout": "0,0,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:VisionOS Mesh}",
+          "titleFooter": "Pastel Cam & Mavi",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-vision.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "3,0,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-aurora.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-green",
+          "title": "{txt:msx-white:Kuzey Işıkları}",
+          "titleFooter": "Zümrüt Aurora",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "6,0,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-amber.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-amber",
+          "title": "{txt:msx-white:Şömine Kızılı}",
+          "titleFooter": "Sıcak Kehribar",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-amber.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "9,0,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-cyber.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-purple",
+          "title": "{txt:msx-white:Siberpunk Neon}",
+          "titleFooter": "Fuşya & Camgöbeği",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "0,3,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-ege.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-red",
+          "title": "{txt:msx-white:Ege Gün Batımı}",
+          "titleFooter": "Mercan & İndigo",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-ege.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "3,3,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-nebula.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:Kozmik Nebula}",
+          "titleFooter": "Yıldız Tozu",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "6,3,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-cinema.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-amber",
+          "title": "{txt:msx-white:Sinema Kadifesi}",
+          "titleFooter": "Altın Spot Işığı",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cinema.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-cinema.jpg"
+        },
+        {
+          "type": "separate",
+          "layout": "9,3,3,3",
+          "color": "msx-glass",
+          "image": "https://tv-arayuz.vercel.app/bg-minimal.jpg",
+          "imageFiller": "cover",
+          "badge": "AMBILIGHT",
+          "badgeColor": "msx-glass",
+          "title": "{txt:msx-white:Minimalist Gece}",
+          "titleFooter": "Saf Grafit",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-minimal.jpg"
+          },
+          "action": "image:https://tv-arayuz.vercel.app/bg-minimal.jpg"
+        }
+      ]
+    },
+    {
+      "headline": "Hareketli Canlı Işık Şovu (60 FPS)",
+      "items": [
+        {
+          "type": "teaser",
+          "layout": "0,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-art.jpg",
+          "imageFiller": "cover",
+          "playerLabel": "Generatif Ambilight Sanatı (60 FPS)",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/art.html"
+        },
+        {
+          "type": "teaser",
+          "layout": "6,0,6,3",
+          "image": "https://tv-arayuz.vercel.app/card-standby.jpg",
+          "imageFiller": "cover",
+          "playerLabel": "StandBy Cam Saat & Nefes Alan Işık",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/standby.html"
+        },
+        {
+          "type": "default",
+          "layout": "0,3,12,2",
+          "color": "msx-glass",
+          "icon": "tips-and-updates",
+          "title": "{txt:msx-white:Philips Ambilight İpucu}",
+          "text": "Radyo & Lo-Fi sekmesinden bir istasyon başlatıp ardından bu ekrandan herhangi bir temayı tam ekran açarak (veya Generatif Işık Sanatını başlatarak) salonunu sinematik bir ambiyans odasına çevirebilirsin."
+        }
+      ]
+    }
+  ]
+}

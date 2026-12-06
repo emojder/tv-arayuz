@@ -1,0 +1,75 @@
+{
+  "type": "list",
+  "headline": "4K Dijital Sanat Galerisi",
+  "extension": "{ico:msx-white:collections} {txt:msx-white:OK = Tam Ekran Tablo  •  Sağ/Sol = Sonraki Eser}",
+  "background": "https://tv-arayuz.vercel.app/bg-minimal.jpg",
+  "cache": false,
+  "template": {
+    "type": "separate",
+    "layout": "0,0,4,3",
+    "color": "msx-glass",
+    "imageFiller": "cover"
+  },
+  "items": [
+    {
+      "title": "01 — VisionOS Prizma",
+      "titleFooter": "Pastel Cam Işık Kırılması",
+      "image": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-vision.jpg"
+    },
+    {
+      "title": "02 — Arktik Aurora",
+      "titleFooter": "Kuzey Işıkları Perdesi",
+      "image": "https://tv-arayuz.vercel.app/bg-aurora.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+    },
+    {
+      "title": "03 — Şömine Kıvılcımı",
+      "titleFooter": "Sıcak Kehribar Bokeh",
+      "image": "https://tv-arayuz.vercel.app/bg-amber.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-amber.jpg"
+    },
+    {
+      "title": "04 — Neon Ufuk 2084",
+      "titleFooter": "Retro-Fütüristik Izgara",
+      "image": "https://tv-arayuz.vercel.app/bg-cyber.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+    },
+    {
+      "title": "05 — Ege Alacakaranlığı",
+      "titleFooter": "Mercan & Akdeniz Mavisi",
+      "image": "https://tv-arayuz.vercel.app/bg-ege.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-ege.jpg"
+    },
+    {
+      "title": "06 — Derin Uzay Bulutsusu",
+      "titleFooter": "Menekşe Yıldız Kümesi",
+      "image": "https://tv-arayuz.vercel.app/bg-nebula.jpg",
+      "selection": {
+        "important": true,
+        "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+      },
+      "action": "image:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+    }
+  ]
+}

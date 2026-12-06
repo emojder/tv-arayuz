@@ -1,0 +1,116 @@
+{
+  "type": "pages",
+  "headline": "Radyo & Lo-Fi Stüdyosu",
+  "extension": "{ico:msx-green:radio} {txt:msx-white:Reklamsız Arka Plan Yayını (SomaFM)}",
+  "background": "https://tv-arayuz.vercel.app/bg-nebula.jpg",
+  "cache": false,
+  "pages": [
+    {
+      "headline": "Bir istasyon seç — geri çıksan bile müzik arka planda çalmaya devam eder",
+      "items": [
+        {
+          "type": "default",
+          "layout": "0,0,4,3",
+          "color": "msx-glass",
+          "icon": "spa",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-green",
+          "title": "{txt:msx-white:Groove Salad}",
+          "titleFooter": "Ambient & Chillout — Salonun favorisi",
+          "playerLabel": "SomaFM — Groove Salad",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-aurora.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/groovesalad-128-mp3"
+        },
+        {
+          "type": "default",
+          "layout": "4,0,4,3",
+          "color": "msx-glass",
+          "icon": "graphic-eq",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-purple",
+          "title": "{txt:msx-white:Vaporwaves}",
+          "titleFooter": "Retro Synth & Lo-Fi Beats",
+          "playerLabel": "SomaFM — Vaporwaves",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-cyber.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/vaporwaves-128-mp3"
+        },
+        {
+          "type": "default",
+          "layout": "8,0,4,3",
+          "color": "msx-glass",
+          "icon": "nights-stay",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:Drone Zone}",
+          "titleFooter": "Derin Uzay, Odaklanma & Gece",
+          "playerLabel": "SomaFM — Drone Zone",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-nebula.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/dronezone-128-mp3"
+        },
+        {
+          "type": "default",
+          "layout": "0,3,4,3",
+          "color": "msx-glass",
+          "icon": "headset",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-red",
+          "title": "{txt:msx-white:Lush}",
+          "titleFooter": "Yumuşak Vokal & Akşam Elektroniği",
+          "playerLabel": "SomaFM — Lush",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-ege.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/lush-128-mp3"
+        },
+        {
+          "type": "default",
+          "layout": "4,3,4,3",
+          "color": "msx-glass",
+          "icon": "album",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-amber",
+          "title": "{txt:msx-white:Secret Agent}",
+          "titleFooter": "Sinematik Lounge & Modern Caz",
+          "playerLabel": "SomaFM — Secret Agent",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/secretagent-128-mp3"
+        },
+        {
+          "type": "default",
+          "layout": "8,3,4,3",
+          "color": "msx-glass",
+          "icon": "blur-on",
+          "iconSize": "large",
+          "badge": "CANLI MP3",
+          "badgeColor": "msx-blue",
+          "title": "{txt:msx-white:Deep Space One}",
+          "titleFooter": "Bilim Kurgu Atmosferi & Synth",
+          "playerLabel": "SomaFM — Deep Space One",
+          "selection": {
+            "important": true,
+            "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+          },
+          "action": "audio:https://ice1.somafm.com/deepspaceone-128-mp3"
+        }
+      ]
+    }
+  ]
+}

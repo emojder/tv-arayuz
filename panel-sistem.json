@@ -1,0 +1,75 @@
+{
+  "type": "pages",
+  "headline": "Kontrol Merkezi — Ev TV Ultra 2.0",
+  "background": "https://tv-arayuz.vercel.app/bg-vision.jpg",
+  "pages": [
+    {
+      "items": [
+        {
+          "type": "space",
+          "layout": "0,0,8,2",
+          "title": "{txt:msx-white:Sistem Sağlığı: %100 Aktif}",
+          "text": "{txt:msx-green:● Vercel Edge CDN + CORS Aktif}{br}Sunucu: tv-arayuz.vercel.app{br}Modüller: Sinema Vitrini, Ambilight Stüdyosu, Canlı Kartepe Hava & Döviz API, SomaFM Radyo, 60 FPS Canvas Sanat & StandBy Saat."
+        },
+        {
+          "type": "button",
+          "layout": "0,2,4,1",
+          "color": "msx-blue",
+          "icon": "schedule",
+          "label": "StandBy Saatini Aç",
+          "playerLabel": "VisionOS StandBy Cam Saat",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/standby.html"
+        },
+        {
+          "type": "button",
+          "layout": "4,2,4,1",
+          "color": "msx-green",
+          "icon": "auto-awesome",
+          "label": "Işık Sanatını Başlat",
+          "playerLabel": "Generatif Ambilight Sanatı",
+          "action": "video:plugin:https://tv-arayuz.vercel.app/art.html"
+        },
+        {
+          "type": "button",
+          "layout": "0,3,4,1",
+          "color": "msx-glass",
+          "icon": "palette",
+          "label": "VisionOS Arka Planı",
+          "action": "backdrop:https://tv-arayuz.vercel.app/bg-vision.jpg"
+        },
+        {
+          "type": "button",
+          "layout": "4,3,4,1",
+          "color": "msx-glass",
+          "icon": "fireplace",
+          "label": "Şömine Arka Planı",
+          "action": "backdrop:https://tv-arayuz.vercel.app/bg-amber.jpg"
+        },
+        {
+          "type": "button",
+          "layout": "0,4,4,1",
+          "color": "msx-glass",
+          "icon": "refresh",
+          "label": "Arayüzü Yenile",
+          "action": "reload"
+        },
+        {
+          "type": "button",
+          "layout": "4,4,4,1",
+          "color": "msx-glass",
+          "icon": "settings",
+          "label": "MSX Ayarları",
+          "action": "settings"
+        },
+        {
+          "type": "button",
+          "layout": "0,5,8,1",
+          "color": "msx-glass",
+          "icon": "close",
+          "label": "Kapat",
+          "action": "back"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev TV Ultra — Canlı Veri Motoru</title>
+  <script src="https://msx.benzac.de/js/tvx-plugin.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .box {
+      max-width: 480px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #475569; margin: 0; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Ev TV Ultra — Canlı Veri Eklentisi</h1>
+    <p>Bu dosya Media Station X içinde arka planda çalışarak Kartepe canlı hava durumunu ve anlık döviz kurlarını TV arayüzüne aktarır.</p>
+  </div>
+  <script>
+    (function () {
+      var BASE = "https://tv-arayuz.vercel.app";
+
+      function fetchWithTimeout(url, ms) {
+        return new Promise(function (resolve, reject) {
+          var done = false;
+          var timer = setTimeout(function () {
+            if (!done) { done = true; reject(new Error("timeout")); }
+          }, ms);
+          fetch(url).then(function (r) {
+            if (!r.ok) throw new Error("http-" + r.status);
+            return r.json();
+          }).then(function (data) {
+            if (!done) { done = true; clearTimeout(timer); resolve(data); }
+          }).catch(function (err) {
+            if (!done) { done = true; clearTimeout(timer); reject(err); }
+          });
+        });
+      }
+
+      function weatherMeta(code) {
+        if (code === 0) return { text: "Açık & Güneşli", icon: "wb-sunny", color: "msx-amber" };
+        if (code <= 3) return { text: "Parçalı Bulutlu", icon: "cloud", color: "msx-blue" };
+        if (code === 45 || code === 48) return { text: "Sisli", icon: "blur-on", color: "msx-glass" };
+        if (code >= 51 && code <= 67) return { text: "Yağmurlu", icon: "grain", color: "msx-blue" };
+        if (code >= 71 && code <= 77) return { text: "Kar Yağışlı", icon: "ac-unit", color: "msx-white" };
+        if (code >= 80 && code <= 82) return { text: "Sağanak Yağışlı", icon: "umbrella", color: "msx-blue" };
+        if (code >= 95) return { text: "Fırtınalı", icon: "flash-on", color: "msx-red" };
+        return { text: "Değişken", icon: "wb-cloudy", color: "msx-blue" };
+      }
+
+      function dayLabel(isoDate, idx) {
+        if (idx === 0) return "Bugün";
+        if (idx === 1) return "Yarın";
+        var days = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+        var d = new Date(isoDate + "T12:00:00");
+        return days[d.getDay()] || isoDate;
+      }
+
+      function buildDashboard() {
+        var now = new Date();
+        var hour = now.getHours();
+        var greet = hour < 6 ? "İyi Geceler" : hour < 12 ? "Günaydın" : hour < 18 ? "İyi Günler" : "İyi Akşamlar";
+        var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+        var timeStr = pad(hour) + ":" + pad(now.getMinutes());
+        var months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+        var daysFull = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+        var dateStr = now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear() + ", " + daysFull[now.getDay()];
+
+        var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=40.7533&longitude=30.0228&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Europe%2FIstanbul&forecast_days=4";
+        var fxUrl = "https://open.er-api.com/v6/latest/USD";
+
+        return Promise.all([
+          fetchWithTimeout(weatherUrl, 4500).catch(function () { return null; }),
+          fetchWithTimeout(fxUrl, 4500).catch(function () { return null; })
+        ]).then(function (results) {
+          var w = results[0];
+          var fx = results[1];
+
+          var wTitle = "Kartepe Hava Durumu";
+          var wFooter = "Canlı bağlantı bekleniyor";
+          var wIcon = "wb-cloudy";
+          var wBadge = "KARTEPE";
+          var wBadgeColor = "msx-blue";
+          var wDetail = "Anlık hava verisi alınamadı; Yenile tuşuyla tekrar deneyebilirsin.";
+          var forecastText = "3 günlük tahmin şu an yüklenemedi.";
+
+          if (w && w.current) {
+            var cur = w.current;
+            var meta = weatherMeta(cur.weather_code);
+            var temp = Math.round(cur.temperature_2m);
+            var feels = Math.round(cur.apparent_temperature);
+            var hum = Math.round(cur.relative_humidity_2m);
+            var wind = Math.round(cur.wind_speed_10m);
+            wTitle = "{txt:msx-white:" + temp + "°C  •  " + meta.text + "}";
+            wFooter = "Hissedilen " + feels + "°C  •  Nem %" + hum + "  •  Rüzgar " + wind + " km/s";
+            wIcon = meta.icon;
+            wBadge = "KARTEPE CANLI";
+            wBadgeColor = meta.color;
+            wDetail = "Kartepe / Kocaeli anlık ölçümü: " + temp + "°C (" + meta.text + "), hissedilen " + feels + "°C, nem %" + hum + ", rüzgar " + wind + " km/s.";
+          }
+
+          if (w && w.daily && w.daily.time) {
+            var lines = [];
+            for (var i = 0; i < Math.min(3, w.daily.time.length); i++) {
+              var m = weatherMeta(w.daily.weather_code[i]);
+              var lo = Math.round(w.daily.temperature_2m_min[i]);
+              var hi = Math.round(w.daily.temperature_2m_max[i]);
+              lines.push("{txt:msx-white:" + dayLabel(w.daily.time[i], i) + ":} " + lo + "° / " + hi + "° (" + m.text + ")");
+            }
+            forecastText = lines.join("{br}");
+          }
+
+          var usdTry = "—", eurTry = "—", gbpTry = "—";
+          var fxBadge = "PİYASA";
+          if (fx && fx.rates && fx.rates.TRY) {
+            var tryPerUsd = fx.rates.TRY;
+            usdTry = tryPerUsd.toFixed(2) + " ₺";
+            if (fx.rates.EUR) eurTry = (tryPerUsd / fx.rates.EUR).toFixed(2) + " ₺";
+            if (fx.rates.GBP) gbpTry = (tryPerUsd / fx.rates.GBP).toFixed(2) + " ₺";
+            fxBadge = "CANLI KUR";
+          }
+
+          return {
+            type: "pages",
+            headline: "Canlı Pano — " + greet,
+            extension: "{ico:msx-white:schedule} {txt:msx-white:" + timeStr + "  •  " + dateStr + "}",
+            background: BASE + "/bg-ege.jpg",
+            cache: false,
+            pages: [
+              {
+                headline: "Gerçek Zamanlı Kartepe Havası & Anlık Döviz Kurları",
+                items: [
+                  {
+                    type: "default",
+                    layout: "0,0,6,3",
+                    color: "msx-glass",
+                    icon: wIcon,
+                    iconSize: "large",
+                    badge: wBadge,
+                    badgeColor: wBadgeColor,
+                    title: wTitle,
+                    titleFooter: wFooter,
+                    action: "info:" + wDetail
+                  },
+                  {
+                    type: "default",
+                    layout: "6,0,6,3",
+                    color: "msx-glass",
+                    icon: "calendar-today",
+                    iconSize: "medium",
+                    badge: "3 GÜNLÜK TAHMİN",
+                    badgeColor: "msx-amber",
+                    title: "{txt:msx-white:Kartepe Hava Tahmini}",
+                    text: forecastText,
+                    action: "reload:content"
+                  },
+                  {
+                    type: "default",
+                    layout: "0,3,3,3",
+                    color: "msx-glass",
+                    icon: "attach-money",
+                    iconSize: "large",
+                    badge: fxBadge,
+                    badgeColor: "msx-green",
+                    title: "{txt:msx-white:" + usdTry + "}",
+                    titleFooter: "ABD Doları (USD / TRY)",
+                    action: "info:Güncel ABD Doları kuru: " + usdTry
+                  },
+                  {
+                    type: "default",
+                    layout: "3,3,3,3",
+                    color: "msx-glass",
+                    icon: "euro-symbol",
+                    iconSize: "large",
+                    badge: fxBadge,
+                    badgeColor: "msx-blue",
+                    title: "{txt:msx-white:" + eurTry + "}",
+                    titleFooter: "Euro (EUR / TRY)",
+                    action: "info:Güncel Euro kuru: " + eurTry
+                  },
+                  {
+                    type: "default",
+                    layout: "6,3,3,3",
+                    color: "msx-glass",
+                    icon: "trending-up",
+                    iconSize: "large",
+                    badge: fxBadge,
+                    badgeColor: "msx-purple",
+                    title: "{txt:msx-white:" + gbpTry + "}",
+                    titleFooter: "İngiliz Sterlini (GBP / TRY)",
+                    action: "info:Güncel Sterlin kuru: " + gbpTry
+                  },
+                  {
+                    type: "default",
+                    layout: "9,3,3,3",
+                    color: "msx-blue",
+                    icon: "refresh",
+                    iconSize: "large",
+                    badge: timeStr,
+                    badgeColor: "msx-glass",
+                    title: "{txt:msx-white:Verileri Yenile}",
+                    titleFooter: "Canlı API'den tekrar çek",
+                    action: "reload:content"
+                  }
+                ]
+              }
+            ]
+          };
+        });
+      }
+
+      function LiveHandler() {
+        this.handleRequest = function (dataId, data, callback) {
+          buildDashboard().then(function (resp) {
+            callback(resp);
+          }).catch(function () {
+            callback({
+              type: "list",
+              headline: "Canlı Pano",
+              items: [{
+                title: "Bağlantı Zaman Aşımı",
+                titleFooter: "Tekrar denemek için bas",
+                icon: "refresh",
+                action: "reload:content"
+              }]
+            });
+          });
+        };
+      }
+
+      if (window.TVXPluginTools && window.TVXInteractionPlugin) {
+        TVXPluginTools.onReady(function () {
+          TVXInteractionPlugin.setupHandler(new LiveHandler());
+          TVXInteractionPlugin.init();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
