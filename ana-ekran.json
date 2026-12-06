@@ -18,7 +18,7 @@
       "title": "HD Video Testi",
       "titleFooter": "Big Buck Bunny (MP4)",
       "icon": "play-circle-outline",
-      "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      "action": "video:[http://msx.benzac.de/media/video1.mp4](http://msx.benzac.de/media/video1.mp4)"
     },
     {
       "title": "Kısa Video Testi",
