@@ -1,0 +1,31 @@
+{
+  "type": "pages",
+  "headline": "Ana Ekran",
+  "template": {
+    "type": "separate",
+    "layout": "0,0,4,3",
+    "color": "msx-glass",
+    "iconSize": "large",
+    "alignment": "center"
+  },
+  "items": [
+    {
+      "title": "HLS Akış Testi",
+      "titleFooter": "Canlı yayın / M3U8 oynatıcı",
+      "icon": "live-tv",
+      "action": "video:https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    },
+    {
+      "title": "MP4 Video Testi",
+      "titleFooter": "Doğrudan video oynatıcı",
+      "icon": "movie",
+      "action": "video:https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+    },
+    {
+      "title": "Bağlantı Testi",
+      "titleFooter": "Bilgi penceresini aç",
+      "icon": "check-circle",
+      "action": "info:Bağlantı başarılı! Özel TV arayüzü GitHub Pages üzerinden çalışıyor."
+    }
+  ]
+}

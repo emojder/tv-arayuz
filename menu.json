@@ -1,0 +1,33 @@
+{
+  "headline": "Ev TV",
+  "extension": "{ico:msx-white:schedule} {now:time:HH:mm}",
+  "menu": [
+    {
+      "icon": "home",
+      "label": "Ana Ekran",
+      "data": "https://emojder.github.io/tv-arayuz/msx/ana-ekran.json"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "icon": "info",
+      "label": "Sistem",
+      "data": {
+        "type": "list",
+        "headline": "Sistem Bilgisi",
+        "template": {
+          "type": "default",
+          "layout": "0,0,12,2",
+          "color": "msx-glass"
+        },
+        "items": [
+          {
+            "title": "Philips 55PML9008 — Özel Arayüz",
+            "text": "GitHub Pages üzerinden canlı çalışıyor. MacBook kapalıyken de erişilebilir."
+          }
+        ]
+      }
+    }
+  ]
+}
